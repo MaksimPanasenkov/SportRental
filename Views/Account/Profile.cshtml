@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Профиль";
+    var activeRentals = ViewBag.Active as List<SportRental.Models.Rental>;
+    var historyRentals = ViewBag.History as List<SportRental.Models.Rental>;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+}
+
+
+<section class="min-vh-100 py-4 px-2">
+    <div class="container py-4">
+    <h2 class="mb-4">Личный кабинет</h2>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Текущие аренды</h4>
+            @if (!activeRentals.Any())
+            {
+                <div class="alert alert-info">У вас нет текущих аренд.</div>
+            }
+            else
+            {
+                <ul class="list-group">
+                    @foreach (var rental in activeRentals)
+                    {
+                        <li class="list-group-item d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center">
+                            <div>
+                                <strong>@rental.Equipment.Name</strong><br />
+                                С: @rental.StartDate.ToString("dd.MM.yyyy HH:mm")<br />
+                                По: @rental.EndDate.ToString("dd.MM.yyyy HH:mm")
+                            </div>
+                            <span class="badge bg-warning text-dark mt-2 mt-md-0">@rental.TotalPrice ₽</span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+        <div class="col-md-6 mt-4 mt-md-0">
+            <h4>История аренды</h4>
+            @if (!historyRentals.Any())
+            {
+                <div class="alert alert-secondary">История пуста.</div>
+            }
+            else
+            {
+                <div class="list-group">
+                    @foreach (var rental in historyRentals)
+                    {
+                        <div class="list-group-item d-flex justify-content-between flex-column flex-md-row">
+                            <div>
+                                <strong>@rental.Equipment.Name</strong><br />
+                                С: @rental.StartDate.ToString("dd.MM.yyyy HH:mm")<br />
+                                По: @rental.EndDate.ToString("dd.MM.yyyy HH:mm")<br />
+                                <span class="badge bg-success">@rental.TotalPrice ₽</span>
+                            </div>
+                            <div class="text-md-end mt-2 mt-md-0 d-flex flex-column">
+                                @(rental.isPaid ? "Оплачено" : "Ожидает оплаты")
+                                <a asp-controller="Account" asp-action="DownloadReceipt" asp-route-id="@rental.Id" class="btn btn-sm btn-outline-primary mt-auto">Скачать чек</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="text-end mt-4">
+        <a class="btn btn-outline-primary" asp-controller="Cart" asp-action="Index">Перейти в корзину</a>
+    </div>
+</div>
+</section>

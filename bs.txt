@@ -1,0 +1,1 @@
+browser-sync start --server --files "wwwroot/css/*.css, Views/Home/*.cshtml, Views/Shared/*.cshtml, js/*.js"

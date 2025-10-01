@@ -1,0 +1,138 @@
+﻿@{
+    var isAdmin = User.IsInRole("Admin");
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - VeloPoint</title>
+    <script type="importmap"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/Layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SportRental.styles.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <header>
+          <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow fs-5 px-3 py-2">
+            <div class="container-fluid">
+                <a class="navbar-brand fs-2 fw-medium" asp-area="" asp-controller="Home" asp-action="Index">VeloPoint</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav fw-medium mx-auto">
+                        <li class="nav-item me-3">
+                            <a class="nav-link nav-link-hover text-dark" asp-area="" asp-controller="Catalog" asp-action="Index">Забронировать</a>
+                        </li>
+                        <li class="nav-item me-3">
+                            <a class="nav-link nav-link-hover text-dark" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="features">О нас</a>
+                        </li>
+                        <li class="nav-item me-3">
+                            <a class="nav-link nav-link-hover text-dark" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="contacts">Контакты</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-hover text-dark" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="reviews">Отзывы</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav fw-medium pt-2 p-lg-0">
+                        <!-- guest -->
+                        <li class="nav-item me-2 auth-guest">
+                            <a class="nav-link btn-login text-secondary px-lg-4 py-lg-3" asp-area="" asp-controller="Home" asp-action="Login">Вход</a>
+                        </li>
+                        <li class="nav-item auth-guest">
+                            <a class="nav-link btn-signup text-white px-lg-4 py-lg-3" asp-area="" asp-controller="Home" asp-action="Register">Регистрация</a>
+                        </li>
+
+                        <!-- user -->
+                        <li class="nav-item me-2 auth-user d-none">
+                            <a class="nav-link nav-link-hover text-dark px-lg-3 py-lg-3 d-flex align-items-center" id="profile-link"
+                             asp-area="" 
+                             asp-controller="@(isAdmin ? "Admin" : "Account")" 
+                             asp-action="@(isAdmin ? "Dashboard" : "Profile")">
+                                <img src="~/img/layout/auth/profile.svg" class="me-2 mb-1" alt="profile" />
+                                <p id="profile-username"></p>
+                            </a>
+                        </li>
+                        <li class="nav-item auth-user d-none">
+                            <a class="nav-link nav-link-hover text-dark px-lg-3 py-lg-3" href="#" id="logout-button">
+                                Выход
+                                <img src="~/img/layout/auth/logout.svg" class="ms-2 mb-1" alt="logout" />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="footer text-light pt-5 pb-3">
+        <div class="container mx-auto">
+            <div class="row gy-4">
+                <!-- Лого и описание -->
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3">
+                        <img src="~/img/layout/footer/velo.svg" alt="velo">
+                        VeloPoint
+                    </h5>
+                    <p class="mb-3">
+                      Качественный сервис проката велосипедов<br>
+                      для вашего активного отдыха и удобного<br>
+                      передвижения по городу
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold mb-3">Быстрые ссылки</h6>
+                    <ul class="list-unstyled">
+                        <li class="py-2"><a class="text-light text-decoration-none" asp-area="" asp-controller="Home" asp-action="Index">Главная</a></li>
+                        <li class="py-2"><a class="text-light text-decoration-none" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="features">О нас</a></li>
+                        <li class="py-2"><a class="text-light text-decoration-none" asp-area="" asp-controller="Catalog" asp-action="Index">Велосипеды</a></li>
+                        <li class="py-2"><a class="text-light text-decoration-none" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="reviews">Отзывы</a></li>
+                        <li class="py-2"><a class="text-light text-decoration-none" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="contacts">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold mb-3">Свяжитесь с нами</h6>
+                    <ul class="list-unstyled">
+                        <li class="py-2">
+                            <i class="bi bi-geo-alt me-2"></i>
+                            г. Саратов, наб. Космонавтов, 7а
+                        </li>
+                        <li class="py-2">
+                            <i class="bi bi-telephone me-2"></i>
+                            +7 (8452) 25-47-25
+                        </li>
+                        <li class="py-2">
+                            <i class="bi bi-envelope me-2"></i>
+                            info@velopoint.ru
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <div class="text-center small">
+              © 2025 VeloPoint. Все права защищены.
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/layout.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

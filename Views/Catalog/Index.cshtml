@@ -1,0 +1,88 @@
+﻿@model Dictionary<string, List<SportRental.Models.Equipment>>
+@{
+    ViewData["Title"] = "Каталог";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/catalog.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/catalog.js" asp-append-version="true"></script> <!-- del/change -->
+}
+<section class="cards min-vh-100 py-4 px-2 bg-body-tertiary">
+  <h2 class="display-6 fw-semibold text-center">Наши велосипеды</h2>
+  <p class="lead mx-auto col-lg-6 text-center">
+    Подберите подходящий велосипед для ваших потребностей — от городских
+    прогулок до горных маршрутов
+  </p>
+
+  <div class="container my-4">
+        @foreach (var category in Model)
+        {
+            <h3 class="mt-4 mb-3">@category.Key</h3>
+            <div class="row g-4">
+                @foreach (var bike in category.Value)
+                {
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="card shadow-sm h-100 hover-shadow-lg">
+                            <img src="@bike.ImagePath" class="card-img-top" alt="@bike.Name">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">@bike.Name</h5>
+                                <div class="mt-auto">
+                                    <div class="d-flex gap-3">
+                                      <p><i class="bi bi-clock"></i> Мин. 1 час</p>
+                                      <p><i class="bi bi-box-seam"></i> Доступно: @bike.AvailableCount шт.</p>
+                                    </div>
+                                    <p class="text-secondary fw-bold fs-4">@bike.PricePerDay ₽ <small class="text-muted fs-5">за день</small></p>
+                                    <div class="d-flex gap-2">
+                                        <a href="#" class="btn btn-outline-primary fw-medium" data-bs-toggle="modal" data-bs-target="#detailsModal" data-id="@bike.Id">Подробнее</a>
+                                        <a href="#" class="btn btn-primary fw-medium" data-bs-toggle="modal" data-bs-target="#detailsModal" data-id="@bike.Id">Забронировать</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+  </div>
+</section>
+
+<!-- cart button -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1000;">
+  <a class="btn btn-primary position-relative" href="/Cart">
+    <i class="bi bi-cart3"></i> Корзина
+    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success"></span>
+  </a>
+</div>
+
+<!-- modal -->
+<div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        <div id="modalBodyContent">
+          <!-- JS content -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 1100">
+    <div id="toastSuccess" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                Товар добавлен в 
+                <a class="text-white" asp-area="" asp-controller="Cart" asp-action="Index">
+                  корзину
+                </a>
+                !
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button>
+        </div>
+    </div>
+</div>

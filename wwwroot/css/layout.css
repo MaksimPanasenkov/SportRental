@@ -1,0 +1,192 @@
+﻿:root {
+  --bs-body-font-family: "Montserrat", sans-serif;
+  --e-global-color-accent: #1abc9c;
+  --e-global-color-accent-hover: #1abc9ccc;
+}
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+*:before, *:after {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+*:focus {
+  outline: none;
+}
+
+*::-webkit-input-placeholder {
+  color: #c0c0c0;
+  opacity: 1;
+}
+
+*:-moz-placeholder {
+  color: #c0c0c0;
+  opacity: 1;
+}
+
+*::-moz-placeholder {
+  color: #c0c0c0;
+  opacity: 1;
+}
+
+*:-ms-input-placeholder {
+  color: #c0c0c0;
+  opacity: 1;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  background-color: rgba(0, 0, 0, 0);
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar:hover {
+  background-color: rgba(0, 0, 0, 0.09);
+}
+
+::-webkit-scrollbar-thumb:vertical {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 100px;
+  background-clip: padding-box;
+  border: 2px solid rgba(0, 0, 0, 0);
+  min-height: 10px;
+}
+
+::-webkit-scrollbar-thumb:vertical:active {
+  background: rgba(0, 0, 0, 0.61);
+  border-radius: 100px;
+}
+
+body input:focus:required:invalid,
+body textarea:focus:required:invalid {
+  color: #000;
+}
+
+body input:required:valid,
+body textarea:required:valid {
+  color: #000;
+}
+
+body {
+  font-size: 16px;
+  min-width: 320px;
+  position: relative;
+  line-height: 1.65;
+  font-family: "Montserrat", sans-serif;
+  overflow-x: hidden;
+}
+
+.img-responsive {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.btn-primary{
+  --bs-btn-bg: var(--e-global-color-accent);
+  --bs-btn-border-color: var(--e-global-color-accent);
+  --bs-btn-hover-bg: var(--e-global-color-accent-hover);
+  --bs-btn-active-bg: var(--e-global-color-accent-hover);
+  --bs-btn-hover-border-color: var(--e-global-color-accent-hover);
+  --bs-btn-active-border-color: var(--e-global-color-accent-hover);
+  --bs-btn-focus-box-shadow: 0 0 0 0.25rem var(--e-global-color-accent);
+  border-radius: 35px;
+}
+.btn-outline-primary{
+  --bs-btn-border-color: var(--e-global-color-accent);
+  --bs-btn-color: var(--e-global-color-accent);
+  --bs-btn-hover-bg: var(--e-global-color-accent-hover);
+  --bs-btn-hover-border-color: var(--e-global-color-accent-hover);
+  --bs-btn-active-bg: var(--e-global-color-accent-hover);
+  --bs-btn-active-border-color: var(--e-global-color-accent-hover);
+  --bs-btn-focus-box-shadow: 0 0 0 0.25rem var(--e-global-color-accent);
+  border-radius: 35px;
+}
+
+.text-secondary{
+  color: var(--e-global-color-accent) !important;
+}
+
+.navbar-brand{
+  transition: 0.2s;
+  color: var(--e-global-color-accent);
+}
+
+.navbar-brand:hover{
+  transform: scale(1.1);
+  color: var(--e-global-color-accent);
+}
+
+.nav-link{
+  transition: 0.3s;
+}
+
+.nav-link-hover:hover{
+  color: #1abc9c !important;
+}
+
+.btn-signup{
+  background-color: var(--e-global-color-accent);
+  border-radius: 35px;
+}
+
+.btn-signup:hover{
+  background-color: var(--e-global-color-accent-hover);
+}
+
+.btn-login{
+  border: 1px var(--e-global-color-accent) solid;
+  border-radius: 35px;
+}
+
+.btn-login:hover{
+  background-color: #1abc9c;
+  color: #fff !important;
+}
+
+.footer{
+  background-color: #1F2937;
+}
+
+.hover-shadow-sm{
+  transition: 0.3s;
+}
+
+.hover-shadow-sm:hover {
+  box-shadow: var(--bs-box-shadow-sm) !important;
+}
+
+.hover-shadow-lg{
+  transition: 0.3s;
+}
+
+.hover-shadow-lg:hover {
+  box-shadow: var(--bs-box-shadow-lg) !important;
+}
+
+@media only screen and (max-width: 992px){
+
+  .btn-login{
+    color: #212529 !important;
+    border: none;
+  }
+
+  .btn-login:hover{
+    background-color: inherit;
+  }
+
+  .btn-signup{
+    color: #212529!important;
+    background-color: inherit;
+  }
+
+  .btn-signup:hover{
+    background-color: inherit;
+  }
+
+  .btn-login:hover, .btn-signup:hover{
+    color: var(--e-global-color-accent) !important;
+  }
+}

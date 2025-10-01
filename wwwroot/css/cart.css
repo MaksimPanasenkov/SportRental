@@ -1,0 +1,6 @@
+.card-img-top{
+  padding: 5px;
+  height: 200px;
+  object-fit: contain;
+  background-color: #fff;
+}

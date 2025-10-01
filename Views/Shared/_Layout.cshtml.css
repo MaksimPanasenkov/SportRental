@@ -1,0 +1,152 @@
+﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+:root {
+  --bs-body-font-family: "Montserrat", sans-serif;
+  --e-global-color-accent: #1abc9c;
+  --e-global-color-accent-hover: #1abc9ccc;
+}
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+*:before, *:after {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+*:focus {
+  outline: none;
+}
+
+*::-webkit-input-placeholder {
+  color: #c0c0c0;
+  opacity: 1;
+}
+
+*:-moz-placeholder {
+  color: #c0c0c0;
+  opacity: 1;
+}
+
+*::-moz-placeholder {
+  color: #c0c0c0;
+  opacity: 1;
+}
+
+*:-ms-input-placeholder {
+  color: #c0c0c0;
+  opacity: 1;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  background-color: rgba(0, 0, 0, 0);
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar:hover {
+  background-color: rgba(0, 0, 0, 0.09);
+}
+
+::-webkit-scrollbar-thumb:vertical {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 100px;
+  background-clip: padding-box;
+  border: 2px solid rgba(0, 0, 0, 0);
+  min-height: 10px;
+}
+
+::-webkit-scrollbar-thumb:vertical:active {
+  background: rgba(0, 0, 0, 0.61);
+  border-radius: 100px;
+}
+
+body input:focus:required:invalid,
+body textarea:focus:required:invalid {
+  color: #000;
+}
+
+body input:required:valid,
+body textarea:required:valid {
+  color: #000;
+}
+
+body {
+  font-size: 16px;
+  min-width: 320px;
+  position: relative;
+  line-height: 1.65;
+  font-family: "Montserrat", sans-serif;
+  overflow-x: hidden;
+}
+
+.img-responsive {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.text-secondary{
+  color: var(--e-global-color-accent) !important;
+}
+
+.navbar-brand{
+  transition: scale 0.15s;
+}
+
+.navbar-brand:hover{
+  scale: 1.1;
+}
+
+.nav-link{
+  transition: 0.3s;
+}
+
+.nav-link-hover:hover{
+  color: #1abc9c !important;
+}
+
+.btn-signup{
+  background-color: var(--e-global-color-accent);
+  border-radius: 35px;
+}
+
+.btn-signup:hover{
+  background-color: var(--e-global-color-accent-hover);
+}
+
+.btn-login{
+  border: 1px var(--e-global-color-accent) solid;
+  border-radius: 35px;
+}
+
+.btn-login:hover{
+  background-color: #1abc9c;
+  color: #fff !important;
+}
+
+@media only screen and (max-width: 992px){
+
+  .btn-login{
+    color: #212529 !important;
+    border: none;
+  }
+
+  .btn-login:hover{
+    background-color: inherit;
+  }
+
+  .btn-signup{
+    color: #212529!important;
+    background-color: inherit;
+  }
+
+  .btn-signup:hover{
+    background-color: inherit;
+  }
+
+  .btn-login:hover, .btn-signup:hover{
+    color: var(--e-global-color-accent) !important;
+  }
+}

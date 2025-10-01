@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Авторизация";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/auth.js" asp-append-version="true"></script>
+}
+<section class="d-flex align-items-center justify-content-center min-vh-100 py-4 px-2 bg-body-tertiary">
+  <div class="form-signin w-100 m-auto bg-white rounded p-4 shadow-sm">
+    <form id="login-form">
+      <img class="mb-4 d-block mx-auto" src="~/img/auth/velo.svg" alt="velo">
+      <h1 class="h3 mb-3 fw-normal text-center">Вход в VeloPoint</h1>
+
+      <div class="form-floating mb-3">
+        <input type="tel" class="form-control" id="phone" placeholder="+79001001010" required>
+        <label for="phone">Номер телефона</label>
+      </div>
+      <div class="form-floating mb-3">
+        <input type="password" class="form-control" id="password" placeholder="Пароль" required>
+        <label for="password">Пароль</label>
+      </div>
+      <button class="btn btn-primary w-100 py-2" type="submit">Войти</button>
+      <div class="d-flex pt-2 justify-content-between">
+        <p>Еще нет аккаунта?</p>
+        <a class="text-decoration-none" asp-area="" asp-controller="Home" asp-action="Register">Зарегистрироваться</a>
+      </div>
+    </form>
+  </div>
+</section>

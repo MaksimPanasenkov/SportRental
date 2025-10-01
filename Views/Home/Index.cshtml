@@ -1,0 +1,355 @@
+﻿@{ ViewData["Title"] = "Главная"; }
+@section Styles {
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
+}
+
+<section class="hero text-white d-flex align-items-center">
+  <div class="container col-xxl-10 px-4 py-5">
+    <div class="row flex-lg-row align-items-center g-5 py-5">
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold lh-1.25 mb-3">
+          Исследуйте город на двух колесах
+        </h1>
+        <p class="fs-4">
+          Широкий выбор качественных велосипедов по доступным ценам для любых
+          маршрутов
+        </p>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+          <a class="btn btn-primary btn-lg fw-medium px-4 py-3 me-md-2" asp-area="" asp-controller="Catalog" asp-action="Index">
+            Забронировать
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <div class="container px-4 py-5">
+    <h2 class="display-6 fw-semibold text-center">Почему выбирают нас</h2>
+    <p class="lead mx-auto col-lg-6 text-center">
+      Мы предлагаем лучший сервис велопроката с фокусом на качество и удобство
+      для наших клиентов
+    </p>
+    <div class="row py-5 row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+      <div class="col">
+        <div class="feature bg-body-tertiary h-100 p-3 rounded hover-shadow-sm">
+          <div class="feature-icon d-inline-flex align-items-center justify-content-center ms-2 mb-3">
+            <img class="bg-body-tertiary" src="~/img/index/features/coin.svg" alt="" />
+          </div>
+          <h3 class="fs-5 text-body-emphasis">Доступные цены</h3>
+          <p>
+            Прозрачное ценообразование без скрытых платежей и выгодные тарифы аренды
+          </p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="feature bg-body-tertiary h-100 p-3 rounded hover-shadow-sm">
+          <div class="feature-icon d-inline-flex align-items-center justify-content-center ms-2 mb-3">
+            <img class="bg-body-tertiary" src="~/img/index/features/velo.svg" alt="" />
+          </div>
+          <h3 class="fs-5 text-body-emphasis">Качественные велосипеды</h3>
+          <p>
+            Регулярное техническое обслуживание и современные модели велосипедов
+            от ведущих производителей
+          </p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="feature bg-body-tertiary h-100 p-3 rounded hover-shadow-sm">
+          <div class="feature-icon d-inline-flex align-items-center justify-content-center ms-2 mb-3">
+            <img class="bg-body-tertiary" src="~/img/index/features/location.svg" alt="" />
+          </div>
+          <h3 class="fs-5 text-body-emphasis">Удобное расположение</h3>
+          <p>
+            Пункты проката в центре города и вблизи основных туристических
+            маршрутов и парков
+          </p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="feature bg-body-tertiary h-100 p-3 rounded hover-shadow-sm">
+          <div class="feature-icon d-inline-flex align-items-center justify-content-center ms-2 mb-3">
+            <img class="bg-body-tertiary" src="~/img/index/features/calendar.svg" alt="" />
+          </div>
+          <h3 class="fs-5 text-body-emphasis">Гибкие условия</h3>
+          <p>Возможность аренды от часа до нескольких дней</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cards bg-body-tertiary py-5">
+  <h2 class="display-6 fw-semibold text-center">Наши велосипеды</h2>
+  <p class="lead mx-auto col-lg-6 text-center">
+    Подберите подходящий велосипед для ваших потребностей — от городских
+    прогулок до горных маршрутов
+  </p>
+  <div class="container mx-auto row row-cols-1 row-cols-md-3 g-4">
+    <div class="col">
+      <div class="card h-100 shadow-sm hover-shadow-lg">
+        <img src="~/img/index/cards/city-bike.jpg" class="card-img-top h-md-20" alt="city-bike" />
+        <div class="card-body d-flex flex-column">
+          <div class="py-3">
+            <h5 class="card-title fw-semibold">Городские велосипеды</h5>
+            <p class="card-text">
+              Комфортные велосипеды для ежедневных поездок по городу с корзиной
+              и комфортным сиденьем
+            </p>
+          </div>
+          <div class="card-price d-flex justify-content-between align-items-center mt-auto">
+            <p class="text-secondary fw-semibold mb-0">от 200 ₽/час</p>
+            <a class="btn btn-primary btn-sm fw-normal px-3 py-2" asp-area="" asp-controller="Catalog" asp-action="Index">
+              Выбрать
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 shadow-sm hover-shadow-lg">
+        <img src="~/img/index/cards/mountain-bike.jpg" class="card-img-top" alt="mountain-bike" />
+        <div class="card-body d-flex flex-column">
+          <div class="py-3">
+            <h5 class="card-title fw-semibold">Горные велосипеды</h5>
+            <p class="card-text">
+              Надежные велосипеды с амортизацией для пересеченной местности и
+              загородных маршрутов
+            </p>
+          </div>
+          <div class="card-price d-flex justify-content-between align-items-center mt-auto">
+            <p class="text-secondary fw-semibold mb-0">от 200 ₽/час</p>
+            <a class="btn btn-primary btn-sm fw-normal px-3 py-2" asp-area="" asp-controller="Catalog" asp-action="Index">
+              Выбрать
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 shadow-sm hover-shadow-lg">
+        <img src="~/img/index/cards/child-bike.jpg" class="card-img-top" alt="child-bike" />
+        <div class="card-body d-flex flex-column">
+          <div class="py-3">
+            <h5 class="card-title fw-semibold">Детские велосипеды</h5>
+            <p class="card-text">
+              Безопасные и яркие велосипеды для детей разных возрастов
+            </p>
+          </div>
+          <div class="card-price d-flex justify-content-between align-items-center mt-auto">
+            <p class="text-secondary fw-semibold mb-0">от 200 ₽/час</p>
+            <a class="btn btn-primary btn-sm fw-normal px-3 py-2" asp-area="" asp-controller="Catalog" asp-action="Index">
+              Выбрать
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="Tariffs py-5">
+  <h2 class="display-6 fw-semibold text-center">Тарифы проката</h2>
+  <p class="lead mx-auto col-lg-6 text-center">
+    Гибкая система тарифов для любой продолжительности аренды с возможностью
+    бронирования
+  </p>
+  <div class="container pt-4 mx-auto">
+    <table class="table">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Тип велосипеда</th>
+          <th scope="col">1 час</th>
+          <th scope="col">День</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td scope="row">Городской велосипед</td>
+          <td>от 200 ₽</td>
+          <td>от 1000 ₽</td>
+        </tr>
+        <tr>
+          <td scope="row">Горный велосипед</td>
+          <td>от 200 ₽</td>
+          <td>от 1500 ₽</td>
+        </tr>
+        <tr>
+          <td scope="row">Детский велосипед</td>
+          <td>от 150 ₽</td>
+          <td>от 800 ₽</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="bg-body-tertiary p-4 mt-5 rounded">
+      <h3 class="fs-5 fw-semibold text-body-emphasis">
+        Дополнительные услуги:
+      </h3>
+      <table class="table table-light table-borderless">
+        <tbody>
+          <tr>
+            <td scope="row">
+              <img src="~/img/index/tariffs/check-mark.svg" alt="" />
+              Детское сиденье: 200 ₽/день
+            </td>
+            <td scope="row">
+              <img src="~/img/index/tariffs/check-mark.svg" alt="" />
+              Шлем: 100 ₽/день
+            </td>
+          </tr>
+          <tr>
+            <td scope="row">
+              <img src="~/img/index/tariffs/check-mark.svg" alt="" />
+              Замок: 50 ₽/день
+            </td>
+            <td scope="row">
+              <img src="~/img/index/tariffs/check-mark.svg" alt="" />
+              Страховка велосипеда: от 100 ₽
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="cards bg-body-tertiary py-5">
+  <h2 class="display-6 fw-semibold text-center">Отзывы наших клиентов</h2>
+  <p class="lead mx-auto col-lg-6 text-center">
+    Узнайте, что говорят о нашем сервисе постоянные клиенты
+  </p>
+  <div class="container py-5">
+    <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-3 g-4">
+      <div class="col">
+        <div class="bg-white rounded shadow-sm hover-shadow-lg p-4 h-100">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="card-title mb-0">Алексей Комаров</h5>
+              <div class="text-warning">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+            </div>
+            <blockquote class="card-text mb-4">
+              “Отличный сервис! Взял горный велосипед на выходные, состояние
+              идеальное. Обязательно воспользуюсь снова при следующей поездке в
+              парк.”
+            </blockquote>
+            <div class="text-muted small mt-auto">Май 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="bg-white rounded shadow-sm hover-shadow-lg p-4 h-100">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="card-title mb-0">Елена Петрова</h5>
+              <div class="text-warning">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+            </div>
+            <blockquote class="card-text mb-4">
+              “Прокатилась на обычном велосипеде за город — отлично провела
+              время! Лёгкий ход, удобная посадка, приятно крутить педали на
+              свежем воздухе.”
+            </blockquote>
+            <div class="text-muted small mt-auto">Апрель 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="bg-white rounded shadow-sm hover-shadow-lg p-4 h-100">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="card-title mb-0">Дмитрий Соколов</h5>
+              <div class="text-warning">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+            </div>
+            <blockquote class="card-text mb-4">
+              “Брали с семьей 4 велосипеда, включая детский. Все в отличном
+              состоянии, ребенку подобрали подходящий размер. Хорошие цены и
+              расположение пункта проката.”
+            </blockquote>
+            <div class="text-muted small mt-auto">Апрель 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" class="contacts bg-body-tertiary py-5">
+  <div class="container">
+    <h2 class="display-6 fw-semibold text-center">Свяжитесь с нами</h2>
+    <p class="lead mx-auto col-lg-6 text-center">
+      Мы готовы ответить на все ваши вопросы о прокате велосипедов
+    </p>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4 my-5">
+      <div class="col">
+        <div class="p-4 bg-white shadow-sm rounded-4 h-100">
+          <h5 class="mb-4 fw-bold">Контактная информация</h5>
+
+          <div class="pb-4 d-flex">
+            <img class="me-3" src="~/img/index/contacts/location.svg" alt="location" />
+            <div>
+              <div class="fw-semibold">Адрес</div>
+              <div>г. Саратов, наб. Космонавтов, 7а</div>
+            </div>
+          </div>
+
+          <div class="pb-4 d-flex">
+            <img class="me-3" src="~/img/index/contacts/phone.svg" alt="phone" />
+            <div>
+              <div class="fw-semibold">Телефон</div>
+              <div>+7 (8452) 25-47-25</div>
+            </div>
+          </div>
+
+          <div class="pb-4 d-flex">
+            <img class="me-3" src="~/img/index/contacts/mail.svg" alt="mail" />
+            <div>
+              <div class="fw-semibold">Email</div>
+              <div>info@velopoint.ru</div>
+            </div>
+          </div>
+
+          <div class="pb-4 d-flex">
+            <img class="me-3" src="~/img/index/contacts/clock.svg" alt="clock" />
+            <div>
+              <div class="fw-semibold">Часы работы</div>
+              <div>Пн-Пт: 9:00 - 20:00<br />Сб-Вс: 10:00 - 22:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="p-4 bg-white shadow-sm rounded-4 h-100">
+          <h5 class="mb-4 fw-bold">Наше расположение</h5>
+          <div class="ratio ratio-4x3 rounded-4 overflow-hidden">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1540.1193433104577!2d46.053837773897776!3d51.52622248333395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4114c7f1e2bf5619%3A0xc8359bf96ed0511e!2z0L3QsNCxLiDQmtC-0YHQvNC-0L3QsNCy0YLQvtCyLCA30LAsINCh0LDRgNCw0YLQvtCyLCDQodCw0YDQsNGC0L7QstGB0LrQsNGPINC-0LHQuy4sIDQxMDAwMA!5e1!3m2!1sru!2sru!4v1748166297125!5m2!1sru!2sru"
+              style="border: 0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+

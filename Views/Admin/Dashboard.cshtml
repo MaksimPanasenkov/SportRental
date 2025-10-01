@@ -1,0 +1,140 @@
+﻿@{
+    ViewData["Title"] = "Админ-панель";
+    var activeRentals = ViewBag.Active as List<SportRental.Models.Rental>;
+    var historyRentals = ViewBag.History as List<SportRental.Models.Rental>;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Сайдбар -->
+        <div class="col-md-3 col-lg-2 bg-light p-3 rounded shadow-sm">
+            <h5 class="mb-4">Админ-панель</h5>
+            <ul class="nav flex-column">
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-dark" asp-controller="AdminEquipment" asp-action="Index">Инвентарь</a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link active fw-bold text-dark" asp-controller="Admin" asp-action="Dashboard">Панель администратора</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="col-md-9 col-lg-10">
+            <div class="container py-2">
+                <h2>Действующие заказы</h2>
+                @if (!activeRentals.Any())
+                {
+                    <p>Нет активных заказов.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Пользователь</th>
+                                    <th>Телефон</th>
+                                    <th>Инвентарь</th>
+                                    <th>Начало</th>
+                                    <th>Окончание</th>
+                                    <th>Цена</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var rental in activeRentals)
+                                {
+                                    <tr>
+                                        <td>@rental.User.FirstName @rental.User.LastName</td>
+                                        <td>@rental.User.PhoneNumber</td>
+                                        <td>@rental.Equipment.Name</td>
+                                        <td>@(rental.StartDate == DateTime.MinValue ? "-" : rental.StartDate.ToString("dd.MM.yyyy HH:mm"))</td>
+                                        <td>@(rental.EndDate == DateTime.MinValue ? "-" : rental.EndDate.ToString("dd.MM.yyyy HH:mm"))</td>
+                                        <td>@(rental.TotalPrice == 0 ? "-" : $"{rental.TotalPrice} ₽")</td>
+                                        <td>
+                                            @if (!rental.isIssued)
+                                            {
+                                                <span class="badge bg-warning text-dark w-100">Не выдан</span>
+                                            }
+                                            else if (!rental.isPaid)
+                                            {
+                                                <span class="badge bg-info text-dark w-100">Выдан, не оплачен</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-success w-100">Оплачен</span>
+                                            }
+                                        </td>
+                                        <td class="d-flex gap-1 flex-wrap">
+                                            @if (!rental.isIssued)
+                                            {
+                                                <form asp-action="MarkAsIssued" method="post">
+                                                    <input type="hidden" name="id" value="@rental.Id" />
+                                                    <button class="admin-btn btn btn-sm btn-warning fw-medium">Выдан</button>
+                                                </form>
+                                            }
+                                            @if (rental.isIssued && !rental.isPaid)
+                                            {
+                                                <form asp-action="MarkAsPaid" method="post">
+                                                    <input type="hidden" name="id" value="@rental.Id" />
+                                                    <button class="admin-btn btn btn-sm btn-success fw-medium">Оплачен</button>
+                                                </form>
+                                            }
+                                            <form asp-action="CalculateTotal" method="post">
+                                                <input type="hidden" name="id" value="@rental.Id" />
+                                                <button class="admin-btn btn btn-sm btn-info fw-medium">Рассчитать</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+
+                <hr class="my-4" />
+
+                <h2>История заказов</h2>
+                @if (!historyRentals.Any())
+                {
+                    <p>История пуста.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>Пользователь</th>
+                                    <th>Номер</th>
+                                    <th>Инвентарь</th>
+                                    <th>Начало</th>
+                                    <th>Окончание</th>
+                                    <th>Цена</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var rental in historyRentals)
+                                {
+                                    <tr>
+                                        <td>@rental.User.FirstName @rental.User.LastName</td>
+                                        <td>@rental.User.PhoneNumber</td>
+                                        <td>@rental.Equipment.Name</td>
+                                        <td>@rental.StartDate.ToString("dd.MM.yyyy HH:mm")</td>
+                                        <td>@rental.EndDate.ToString("dd.MM.yyyy HH:mm")</td>
+                                        <td>@rental.TotalPrice ₽</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

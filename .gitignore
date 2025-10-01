@@ -1,0 +1,22 @@
+# Build folders
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# VS Code
+.vscode/
+
+# Logs, DB, temp
+*.log
+*.sqlite
+*.db
+
+# Local config / secrets
+appsettings.Development.json
+appsettings.json

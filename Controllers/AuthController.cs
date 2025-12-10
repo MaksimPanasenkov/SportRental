@@ -29,12 +29,16 @@ namespace SportRental.Controllers
         {
             var user = _context.Users.Include(u => u.Role).FirstOrDefault(u => u.PhoneNumber == request.Phone); //async
             if (user == null)
+            {
                 return Unauthorized("Пользователь не найден");
+            }
 
             var hasher = new PasswordHasher<User>();
             var result = hasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);
             if (result == PasswordVerificationResult.Failed)
+            {
                 return Unauthorized("Неверный пароль");
+            }
 
             var claims = new[]
             {
@@ -73,7 +77,7 @@ namespace SportRental.Controllers
         {
             if (_context.Users.Any(u => u.PhoneNumber == request.Phone))
             {
-                return BadRequest("Пользователь с таким номером уже существует");
+                return Unauthorized("Пользователь с таким номером уже существует");
             }
 
             var hasher = new PasswordHasher<User>();
@@ -118,7 +122,7 @@ namespace SportRental.Controllers
             return Ok(new
             {
                 token = tokenString,
-                firstName = user.FirstName
+                username = user.FirstName
             });
         }
 

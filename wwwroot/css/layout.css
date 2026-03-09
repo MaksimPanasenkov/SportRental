@@ -1,6 +1,7 @@
 ﻿:root {
   --bs-body-font-family: "Montserrat", sans-serif;
   --e-global-color-accent: #1abc9c;
+  --e-global-color-accent-rgb: 26, 188, 156;
   --e-global-color-accent-hover: #1abc9ccc;
 }
 * {

@@ -1,0 +1,105 @@
+
+name: SportRental API Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "Ci_Strong_Passw0rd!2026"
+        ports:
+          - 1433:1433
+
+    env:
+      ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=SportRental_CI;User Id=sa;Password=Ci_Strong_Passw0rd!2026;TrustServerCertificate=True;Encrypt=False;"
+      Jwt__Key: ${{ secrets.JWT_KEY }}
+      Jwt__Issuer: MyAuthServer
+      Jwt__Audience: MyAuthClient
+      ASPNETCORE_URLS: http://127.0.0.1:5217
+      ASPNETCORE_ENVIRONMENT: Development
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build application
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Install EF Core CLI
+        run: dotnet tool install --global dotnet-ef --version 9.0.2
+
+      - name: Wait for SQL Server
+        run: |
+          for i in {1..30}; do
+            if (echo > /dev/tcp/127.0.0.1/1433) >/dev/null 2>&1; then
+              echo "SQL Server port is available"
+              exit 0
+            fi
+            echo "Waiting for SQL Server..."
+            sleep 2
+          done
+          echo "SQL Server did not become available"
+          exit 1
+
+      - name: Apply EF Core migrations
+        run: dotnet ef database update
+
+      - name: Start ASP.NET Core
+        run: |
+          dotnet bin/Release/net9.0/SportRental.dll > app.log 2>&1 &
+          echo $! > app.pid
+
+      - name: Wait for application
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:5217/ -o /dev/null; then
+              echo "SportRental is ready"
+              exit 0
+            fi
+            echo "Waiting for SportRental..."
+            sleep 2
+          done
+          cat app.log
+          exit 1
+
+      - name: Install Postman CLI
+        run: curl -o- "https://dl-cli.pstmn.io/install/unix.sh" | sh
+
+      - name: Run Postman collection
+        run: |
+          set -o pipefail
+          postman collection run "postman/collections/SportRental API Tests" \
+            --environment "postman/environments/SportRental Local.environment.yaml" \
+            --env-var "baseUrl=http://127.0.0.1:5217/" \
+            --output postman-results.txt \
+            | tee postman-console.txt
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sport-rental-api-test-results
+          path: |
+            postman-results.txt
+            postman-console.txt
+            app.log
+          if-no-files-found: ignore

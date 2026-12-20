@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}api/auth/register"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstName\": \"TestUser\",\r
+
+    \    \"lastName\": \"Test\",\r
+
+    \    \"phone\": \"{{testPhone}}\",\r
+
+    \    \"password\": \"{{testPassword}}\"\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: ""
+    language: text/javascript
+  - type: afterResponse
+    code: "pm.test(\"Статус ответа — 401\", function () {\r
+
+      \    pm.response.to.have.status(401);\r
+
+      });"
+    language: text/javascript
+order: 2000

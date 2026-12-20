@@ -1,0 +1,61 @@
+$kind: http-request
+url: "{{baseUrl}}api/auth/login"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"phone\": \"{{testPhone}}\",\r
+
+    \    \"password\": \"{{testPassword}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Статус ответа — 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Ответ содержит JWT\", function () {\r
+
+      \    pm.expect(response).to.have.property(\"token\");\r
+
+      \    pm.expect(response.token).to.be.a(\"string\").and.not.empty;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Ответ содержит username\", function () {\r
+
+      \    pm.expect(response).to.have.property(\"username\");\r
+
+      \    pm.expect(response.username).to.be.a(\"string\").and.not.empty;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Имя пользователя верное\", function () {\r
+
+      \    pm.expect(response.username).to.eql(\"TestUser\");\r
+
+      });\r
+
+      \r
+
+      if (pm.response.code === 200 && response.token) {\r
+
+      \    pm.environment.set(\"token\", response.token);\r
+
+      }"
+    language: text/javascript
+order: 1000

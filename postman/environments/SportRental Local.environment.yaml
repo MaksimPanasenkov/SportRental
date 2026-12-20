@@ -1,0 +1,10 @@
+name: SportRental Local
+values:
+  - key: baseUrl
+    value: ''
+  - key: testPhone
+    value: ''
+  - key: testPassword
+    value: ''
+  - key: token
+    value: ''

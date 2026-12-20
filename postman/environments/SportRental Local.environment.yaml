@@ -1,10 +1,10 @@
 name: SportRental Local
 values:
   - key: baseUrl
-    value: ''
+    value: 'https://localhost:7233/'
   - key: testPhone
-    value: ''
+    value: '+77923519126'
   - key: testPassword
-    value: ''
+    value: TestPass123
   - key: token
-    value: ''
+    secret: true

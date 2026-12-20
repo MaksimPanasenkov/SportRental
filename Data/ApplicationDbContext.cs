@@ -9,19 +9,8 @@ namespace SportRental.Data
         public DbSet<Category> Categories { get; set; }
         public DbSet<Equipment> Equipments { get; set; }
         public DbSet<Rental> Rentals { get; set; }
-        public ApplicationDbContext()
-            : base()
-        {
-            
-        }
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            var config = new ConfigurationBuilder()
-                        .AddJsonFile("appsettings.json")
-                        .SetBasePath(Directory.GetCurrentDirectory())
-                        .Build();
-
-            optionsBuilder.UseSqlServer(config.GetConnectionString("DefaultConnection"));
-        }
+        public ApplicationDbContext(
+            DbContextOptions<ApplicationDbContext> options)
+            : base(options) { }
     }
 }

@@ -123,7 +123,9 @@ jobs:
           postman collection run "postman/collections/SportRental API Tests" \
             --environment "postman/environments/SportRental Local.environment.yaml" \
             --env-var "baseUrl=http://127.0.0.1:5217/" \
-            --output postman-results.txt \
+            --reporters cli,html,junit \
+            --reporter-html-export postman-report.html \
+            --reporter-junit-export postman-junit.xml \
             | tee postman-console.txt
 
       - name: Upload test results
@@ -132,7 +134,8 @@ jobs:
         with:
           name: sport-rental-api-test-results
           path: |
-            postman-results.txt
+            postman-report.html
+            postman-junit.xml
             postman-console.txt
             app.log
           if-no-files-found: ignore

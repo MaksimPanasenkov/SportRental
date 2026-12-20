@@ -64,4 +64,4 @@ dotnet ef database update
 dotnet run
 
 После запуска проект будет доступен:
-👉 http://localhost:5000
+👉 http://localhost:5217

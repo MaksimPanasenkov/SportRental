@@ -117,10 +117,14 @@ jobs:
       - name: Install Postman CLI
         run: curl -o- "https://dl-cli.pstmn.io/install/unix.sh" | sh
 
-      - name: Check Newman compatibility
+      - name: Run Postman collection
         run: |
-          npm install -g newman
-          newman --version
+          set -o pipefail
+          postman collection run "postman/collections/SportRental API Tests" \
+            --environment "postman/environments/SportRental Local.environment.yaml" \
+            --env-var "baseUrl=http://127.0.0.1:5217/" \
+            --output postman-results.txt \
+            | tee postman-console.txt
 
       - name: Upload test results
         if: always()
@@ -128,8 +132,7 @@ jobs:
         with:
           name: sport-rental-api-test-results
           path: |
-            postman-report.html
-            postman-junit.xml
+            postman-results.txt
             postman-console.txt
             app.log
           if-no-files-found: ignore

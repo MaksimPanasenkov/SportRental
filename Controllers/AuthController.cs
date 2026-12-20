@@ -90,19 +90,8 @@ namespace SportRental.Controllers
                 PasswordHash = hasher.HashPassword(null!, request.Password)
             };
 
-            try
-            {
-                _context.Users.Add(user);
-                _context.SaveChanges();
-            }
-            catch (DbUpdateException ex)
-            {
-                Console.WriteLine("========== DATABASE ERROR ==========");
-                Console.WriteLine(ex.ToString());
-                Console.WriteLine("====================================");
-
-                throw;
-            }
+            _context.Users.Add(user);
+            _context.SaveChanges();
 
             var claims = new[]
             {
